@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `validateEmail` accepts `awaitDomainInfo` (sent as `await=true|false`, only when set, on GET and POST; never on `validateBatch`). It only takes effect with `domainInfo` and can add up to about 30 seconds.
+- The validate result declares `domain_detected_services` (`DomainDetectedServices` with `integrations` and `services`, each a list of `DetectedService` with `name`, `key` and `category`); its types are checked like every other field.
+
+### Fixed
+
+- The documented values were wrong in released docs: `domain_website_exists` is `"true"`, `"false"` or `"unchecked"`; `domain_registrant_company_name` is a company name, `"not_found"` or `"unchecked"`.
+
 ## [5.0.2] - 2026-11-18
 
 ### Changed

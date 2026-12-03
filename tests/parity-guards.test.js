@@ -213,8 +213,8 @@ describe("booleans", () => {
     const file = new Blob(["a@example.com\n"]);
     const checks = [
       [
-        () => sdk.validateEmail("a@example.com", { activityData: "false", verifyPlus: "false", domainInfo: "false" }),
-        { activity_data: "false", verify_plus: "false", domain_info: "false" },
+        () => sdk.validateEmail("a@example.com", { activityData: "false", verifyPlus: "false", domainInfo: "false", awaitDomainInfo: "false" }),
+        { activity_data: "false", verify_plus: "false", domain_info: "false", await: "false" },
       ],
       [
         () => sdk.validateEmail("a@example.com", { greylistProcessing: "true", callbackUrl: "https://example.com/cb" }),
@@ -574,6 +574,7 @@ describe("every boolean parameter", () => {
     "ValidateEmailOptions.activityData": { ...sdkCall((s, v) => s.validateEmail("a@example.com", { activityData: v }), '{"address":"a@example.com","status":"valid"}'), wire: "activity_data" },
     "ValidateEmailOptions.verifyPlus": { ...sdkCall((s, v) => s.validateEmail("a@example.com", { verifyPlus: v }), '{"address":"a@example.com","status":"valid"}'), wire: "verify_plus" },
     "ValidateEmailOptions.domainInfo": { ...sdkCall((s, v) => s.validateEmail("a@example.com", { domainInfo: v }), '{"address":"a@example.com","status":"valid"}'), wire: "domain_info" },
+    "ValidateEmailOptions.awaitDomainInfo": { ...sdkCall((s, v) => s.validateEmail("a@example.com", { awaitDomainInfo: v }), '{"address":"a@example.com","status":"valid"}'), wire: "await" },
     "ValidateEmailOptions.greylistProcessing": { ...sdkCall((s, v) => s.validateEmail("a@example.com", { greylistProcessing: v }), '{"address":"a@example.com","status":"valid"}'), wire: "greylist_processing" },
     "ValidateBatchOptions.activityData": { ...sdkCall((s, v) => s.validateBatch([{ email_address: "a@example.com" }], { activityData: v }), '{"email_batch":[],"errors":[]}'), wire: "activity_data", json: true },
     "ValidateBatchOptions.verifyPlus": { ...sdkCall((s, v) => s.validateBatch([{ email_address: "a@example.com" }], { verifyPlus: v }), '{"email_batch":[],"errors":[]}'), wire: "verify_plus", json: true },

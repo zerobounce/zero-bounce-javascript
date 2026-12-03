@@ -741,6 +741,15 @@ describe("field types (E7)", () => {
         zipcode: null, processed_at: "2023-04-05 08:55:40.661",
       },
       { address: "a@example.com", status: "a_status_added_later", mx_found: true, active_in_days: "365+" },
+      {
+        address: "info@example.com", status: "valid", domain_website_exists: "true", domain_registrant_company_name: "not_found",
+        domain_detected_services: {
+          integrations: [{ name: "Shopify", key: "shopify", category: "Sales & Marketing" }],
+          services: [{ name: "Microsoft 365", key: "microsoft_365", category: "Productivity & Collaboration" }],
+        },
+      },
+      { address: "empty@example.com", status: "valid", domain_detected_services: { integrations: [], services: [] } },
+      { address: "null@example.com", status: "valid", domain_detected_services: null },
       { Message: "Greylist validation still in progress. Please try again later." },
     ],
     validateBatch: [

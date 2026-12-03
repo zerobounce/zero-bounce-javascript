@@ -117,18 +117,25 @@ try {
 - ##### Validate with domain info and greylist processing
 
 ```javascript
-// domainInfo adds domain_website_exists and domain_registrant_company_name.
+// domainInfo adds domain_website_exists ("true", "false" or "unchecked"),
+// domain_registrant_company_name (the registrant company, "not_found" or "unchecked") and
+// domain_detected_services ({ integrations, services }, each a list of
+// { name, key, category }). awaitDomainInfo waits for that lookup and only
+// takes effect with domainInfo; it can add up to about 30 s, so keep the HTTP
+// timeout at 60 s or more (the SDK default is 120 s). Single validate only.
 // greylistProcessing re-runs a greylisted address instead of returning unknown.
 // callbackUrl is only allowed together with greylistProcessing: true.
 try {
   const response = await zeroBounce.validateEmail("<EMAIL_ADDRESS>", {
     domainInfo: true,
+    awaitDomainInfo: true,
     greylistProcessing: true,
     callbackUrl: "https://example.com/zerobounce-callback",
   });
   // While the greylist retry is still running the API returns a message
   // instead of a result; call validateEmail again in about 30 minutes.
   console.log(response.message, response.domain_website_exists);
+  console.log(response.domain_detected_services?.services);
 } catch (error) {
   console.error(error);
 }

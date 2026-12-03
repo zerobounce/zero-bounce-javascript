@@ -304,6 +304,7 @@ export class ZeroBounceSDK {
     let activityData;
     let verifyPlus;
     let domainInfo;
+    let awaitDomainInfo;
     let greylistProcessing;
     let callbackUrl;
     if (typeof options === "string") {
@@ -314,6 +315,7 @@ export class ZeroBounceSDK {
       activityData = options.activityData;
       verifyPlus = options.verifyPlus;
       domainInfo = options.domainInfo;
+      awaitDomainInfo = options.awaitDomainInfo;
       greylistProcessing = options.greylistProcessing;
       callbackUrl = options.callbackUrl;
     }
@@ -330,6 +332,7 @@ export class ZeroBounceSDK {
     if (activityData != null) flags.activity_data = jobBooleanText(activityData, "activityData");
     if (verifyPlus != null) flags.verify_plus = jobBooleanText(verifyPlus, "verifyPlus");
     if (domainInfo != null) flags.domain_info = jobBooleanText(domainInfo, "domainInfo");
+    if (awaitDomainInfo != null) flags.await = jobBooleanText(awaitDomainInfo, "awaitDomainInfo");
     if (greylistProcessing != null) {
       flags.greylist_processing = jobBooleanText(greylistProcessing, "greylistProcessing");
     }

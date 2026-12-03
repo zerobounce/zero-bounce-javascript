@@ -1287,6 +1287,7 @@ describe("offline API", () => {
     await sdk.validateEmail("a@example.com");
     let request = fake.only();
     expect(request.query.domain_info).toBeUndefined();
+    expect(request.query.await).toBeUndefined();
     expect(request.query.greylist_processing).toBeUndefined();
     expect(request.query.callback_url).toBeUndefined();
 
@@ -1297,7 +1298,28 @@ describe("offline API", () => {
     });
     request = fake.only();
     expect(request.query.domain_info).toBe("true");
+    expect(request.query.await).toBeUndefined();
     expect(request.query.greylist_processing).toBe("false");
+
+    for (const value of [true, false]) {
+      fake.records.length = 0;
+      await sdk.validateEmail("a@example.com", { domainInfo: true, awaitDomainInfo: value });
+      expect(fake.only().query.await).toBe(String(value));
+      fake.records.length = 0;
+      await sdk.validateEmail("a@example.com", { domainInfo: true, awaitDomainInfo: value, method: "POST" });
+      request = fake.only();
+      expect(request.method).toBe("POST");
+      expect(request.body.await).toBe(String(value));
+    }
+    fake.records.length = 0;
+    await sdk.validateEmail("a@example.com", { domainInfo: true, method: "POST" });
+    expect(fake.only().body.await).toBeUndefined();
+    fake.records.length = 0;
+    await sdk.validateBatch([{ email_address: "a@example.com" }], { awaitDomainInfo: true });
+    request = fake.only();
+    expect(request.json.await).toBeUndefined();
+    expect(request.json.awaitDomainInfo).toBeUndefined();
+    expect(request.query.await).toBeUndefined();
 
     fake.records.length = 0;
     await sdk.validateEmail("a@example.com", {

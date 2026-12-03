@@ -94,10 +94,12 @@ export interface EmailValidationResult {
   city?: string | null;
   zipcode?: string | null;
   processed_at?: string | null;
-  /** With domainInfo: whether the domain has a website ("True", "False" or "unchecked"). */
+  /** With domainInfo: whether the domain has a website ("true", "false" or "unchecked"). */
   domain_website_exists?: string | null;
-  /** With domainInfo: WHOIS registrant company, "Registrant info not found" or "unchecked". */
+  /** With domainInfo: WHOIS registrant company, "not_found" or "unchecked". */
   domain_registrant_company_name?: string | null;
+  /** With domainInfo: the integrations and services detected for the domain. */
+  domain_detected_services?: DomainDetectedServices | null;
   /**
    * The API's "Message" key, copied here by the SDK. Set while greylist
    * processing is still running, when it is the only field.
@@ -105,6 +107,19 @@ export interface EmailValidationResult {
   message?: string | null;
   /** The API's own spelling of {@link message}. */
   Message?: string;
+}
+
+/** One integration or service detected for a domain. */
+export interface DetectedService {
+  name?: string | null;
+  key?: string | null;
+  category?: string | null;
+}
+
+/** The `domain_detected_services` object of a validate result (needs domainInfo). */
+export interface DomainDetectedServices {
+  integrations?: DetectedService[] | null;
+  services?: DetectedService[] | null;
 }
 
 /** POST /validatebatch response body. */
@@ -289,8 +304,15 @@ export interface ValidateEmailOptions {
   activityData?: boolean;
   /** Maps to `verify_plus` on GET /validate. */
   verifyPlus?: boolean;
-  /** Maps to `domain_info`. Adds domain_website_exists and domain_registrant_company_name. */
+  /** Maps to `domain_info`. Adds domain_website_exists, domain_registrant_company_name and domain_detected_services. */
   domainInfo?: boolean;
+  /**
+   * Maps to `await`. Only takes effect with `domainInfo: true`: waits for the
+   * domain lookup and can add up to about 30 seconds. Keep the HTTP timeout at
+   * 60 seconds or more (the SDK default is 120). Single validate only; never
+   * sent on validateBatch.
+   */
+  awaitDomainInfo?: boolean;
   /** Maps to `greylist_processing`. Reprocesses a greylisted address instead of returning unknown. */
   greylistProcessing?: boolean;
   /** Maps to `callback_url`. Only allowed with `greylistProcessing: true`. */
