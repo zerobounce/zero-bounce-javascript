@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.1.1] - 2026-12-03
+
 ### Security
 
 - Development dependencies updated so `npm audit` reports nothing (the publish workflow fails on any advisory): `jest`, `babel-jest` and `jest-environment-jsdom` 30.5.2, `cross-spawn` 7.1.2, `terser` 5.51.4, `ws` 8.23.1, and a `glob` override to `^14.0.7`. The `test-exclude` override that pinned `minimatch` to 3.x is gone: `test-exclude` 7 imports `minimatch` by name, so every copy is now 11.x. None of these ship in the package; the SDK has no runtime dependencies.
@@ -565,7 +567,8 @@ old silent behaviour needs a `catch` before upgrading. See **Changed** below.
 
 - `guessFormat`. Use the email-finder or domain-search methods instead.
 
-[Unreleased]: https://github.com/zerobounce/zero-bounce-javascript/compare/v5.1.0...HEAD
+[Unreleased]: https://github.com/zerobounce/zero-bounce-javascript/compare/v5.1.1...HEAD
+[5.1.1]: https://github.com/zerobounce/zero-bounce-javascript/compare/v5.1.0...v5.1.1
 [5.1.0]: https://github.com/zerobounce/zero-bounce-javascript/compare/v5.0.2...v5.1.0
 [5.0.2]: https://github.com/zerobounce/zero-bounce-javascript/compare/v5.0.1...v5.0.2
 [5.0.1]: https://github.com/zerobounce/zero-bounce-javascript/compare/v5.0.0...v5.0.1
