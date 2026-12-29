@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+
+- Development dependencies updated so `npm audit` reports nothing: a `parse5` override to `^8.1.1` (GHSA-wp8c-jm64-5g84, through `jest-environment-jsdom`), `webpack` 5.114.2, `webpack-cli` 7.3.3, `@babel/core` 8.1.9, `@babel/preset-env` 8.1.5 and `typescript` 7.1.2. None of these ship in the package; the SDK has no runtime dependencies. The newer `webpack` makes `dist/zeroBounceSDK.js` slightly smaller; the source is unchanged.
+
 ## [5.1.1] - 2026-12-03
 
 ### Security
